@@ -1,0 +1,19 @@
+﻿name: relay-orfs
+on:
+  workflow_dispatch:
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull pinned ORFS image
+        run: |
+          docker pull --platform linux/amd64 openroad/orfs@sha256:6810dbf0e03dddbc89ed8c0a1e13cad09ce4c98d40c4ac0ab99fdc04b0676347
+          docker save openroad/orfs@sha256:6810dbf0e03dddbc89ed8c0a1e13cad09ce4c98d40c4ac0ab99fdc04b0676347 -o orfs.tar
+          gzip -1 orfs.tar
+          ls -lh orfs.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orfs-image
+          path: orfs.tar.gz
+          retention-days: 1
+          compression-level: 0
